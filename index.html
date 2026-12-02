@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Library Management System</title>
+  </head>
+  <body>
+    <h1>Library Management System</h1>
+
+    <!-- Feedback banner for success or error messages -->
+    <p id="status-message"></p>
+
+    <!-- Add Book form -->
+    <section class="card">
+      <h2>Add a New Book</h2>
+      <form id="add-book-form">
+        <label for="book-title">Title</label>
+        <input id="book-title" name="title" type="text" required />
+
+        <label for="book-author">Author</label>
+        <input id="book-author" name="author" type="text" required />
+
+        <label for="book-isbn">ISBN</label>
+        <input id="book-isbn" name="isbn" type="text" required />
+
+        <label for="book-copies">Total Copies</label>
+        <input
+          id="book-copies"
+          name="total_copies"
+          type="number"
+          min="1"
+          required
+        />
+        <button id="submit-book-btn" type="submit">Add Book</button>
+        <button id="cancel-edit-btn" type="button" hidden>Cancel</button>
+      </form>
+    </section>
+
+    <!-- Books section -->
+    <section class="card">
+      <h2>Books Catalog</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Available</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="books-table-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Issue a Book -->
+    <section class="card">
+      <h2>Issue a Book</h2>
+      <form id="issue-book-form">
+        <label for="issue-user-id">User ID</label>
+        <input
+          id="issue-user-id"
+          name="user_id"
+          type="number"
+          min="1"
+          required
+        />
+
+        <label for="iusse-book-id">Book ID</label>
+        <input
+          id="issue-book-id"
+          name="book_id"
+          type="number"
+          min="1"
+          required
+        />
+
+        <label for="issue-due-date">Due Date</label>
+        <input id="issue-due-date" name="due_date" type="date" required />
+
+        <button type="submit">Issue Book</button>
+      </form>
+    </section>
+
+    <h2>Issued Transactions</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Member</th>
+          <th>Book</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="transactions-table-body"></tbody>
+    </table>
+    <script src="app.js"></script>
+  </body>
+</html>
